@@ -1,0 +1,23 @@
+services:
+  users:
+    build: ./users
+    ports:
+      - "5001:5000"
+    volumes:
+      - users_data:/data
+  orders:
+    build: ./orders
+    ports:
+      - "5002:5000"
+    volumes:
+      - orders_data:/data
+  payment:
+    build: ./payment
+    ports:
+      - "5003:5000"
+    volumes:
+      - payment_data:/data
+volumes:
+  users_data:
+  orders_data:
+  payment_data:
